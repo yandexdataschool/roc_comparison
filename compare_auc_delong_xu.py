@@ -97,10 +97,14 @@ def compute_ground_truth_statistics(ground_truth):
 
 def delong_roc_variance(ground_truth, predictions):
     """
-    Computes ROC AUC variance for a single set of predictions
+    Compute ROC AUC and its variance for a single set of predictions.
+
+    Higher scores indicate stronger evidence for class 1. Scores can be
+    probabilities or other numerical values, such as logits.
+
     Args:
        ground_truth: np.array of 0 and 1
-       predictions: np.array of floats of the probability of being class 1
+       predictions: 1D NumPy array of scores in the same order as ground_truth.
     """
     order, label_1_count = compute_ground_truth_statistics(ground_truth)
     predictions_sorted_transposed = predictions[np.newaxis, order]
@@ -113,12 +117,17 @@ def delong_roc_test(ground_truth, predictions_one, predictions_two):
     """
     Perform a two-sided DeLong test of the null hypothesis that the two
     models have equal ROC AUCs on the same examples.
+
+    For each model, higher scores indicate stronger evidence for class 1.
+    Scores can be probabilities or other numerical values, such as logits.
+    The two models can use different scales.
+
     Args:
        ground_truth: np.array of 0 and 1
-       predictions_one: predictions of the first model,
-          np.array of floats of the probability of being class 1
-       predictions_two: predictions of the second model,
-          np.array of floats of the probability of being class 1
+       predictions_one: 1D NumPy array of scores from the first model
+          in the same order as ground_truth.
+       predictions_two: 1D NumPy array of scores from the second model
+          in the same order as ground_truth.
     Returns:
        A 1 x 1 NumPy array containing log10(p), the base-10 logarithm
        of the p-value. Negative values are expected for 0 < p < 1.
