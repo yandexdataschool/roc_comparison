@@ -75,12 +75,13 @@ def fastDeLong(predictions_sorted_transposed, label_1_count):
 
 
 def calc_pvalue(aucs, sigma):
-    """Computes log(10) of p-values.
+    """Compute the base-10 logarithm of the two-sided DeLong p-value.
     Args:
        aucs: 1D array of AUCs
        sigma: AUC DeLong covariances
     Returns:
-       log10(pvalue)
+       A 1 x 1 NumPy array containing log10(p). Use 10 ** result.item()
+       to recover the p-value.
     """
     l = np.array([[1, -1]])
     z = np.abs(np.diff(aucs)) / np.sqrt(np.dot(np.dot(l, sigma), l.T))
@@ -110,13 +111,18 @@ def delong_roc_variance(ground_truth, predictions):
 
 def delong_roc_test(ground_truth, predictions_one, predictions_two):
     """
-    Computes log(p-value) for hypothesis that two ROC AUCs are different
+    Perform a two-sided DeLong test of the null hypothesis that the two
+    models have equal ROC AUCs on the same examples.
     Args:
        ground_truth: np.array of 0 and 1
        predictions_one: predictions of the first model,
           np.array of floats of the probability of being class 1
        predictions_two: predictions of the second model,
           np.array of floats of the probability of being class 1
+    Returns:
+       A 1 x 1 NumPy array containing log10(p), the base-10 logarithm
+       of the p-value. Negative values are expected for 0 < p < 1.
+       Use 10 ** result.item() to recover the p-value.
     """
     order, label_1_count = compute_ground_truth_statistics(ground_truth)
     predictions_sorted_transposed = np.vstack((predictions_one, predictions_two))[:, order]
