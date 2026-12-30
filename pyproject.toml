@@ -3,8 +3,8 @@ requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "roc_comparison"
-version = "1.0"
+name = "roc-comparison"
+version = "1.0.1"
 description = "Compare correlated ROC AUCs and estimate ROC AUC variance using DeLong's method."
 readme = "README.md"
 requires-python = ">=3.10"

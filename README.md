@@ -1,19 +1,21 @@
-# roc_comparison
+# roc-comparison
 
 Compare the ROC AUCs of two models evaluated on the same examples, or estimate
 the variance of a single ROC AUC, using DeLong's method.
 
 ## Installation
 
-The package requires Python 3.10 or later. To install a published release from PyPI, run
+With Python 3.10 or later, install [roc-comparison from PyPI](https://pypi.org/project/roc-comparison/).
 
 ```sh
-python -m pip install roc_comparison
+python -m pip install roc-comparison
 ```
 
 To install from a local checkout, run `python -m pip install .` in the repository
-root. Both installs include NumPy and SciPy. Existing code that imports
-`compare_auc_delong_xu` continues to work.
+root. Both installs include NumPy and SciPy.
+
+In Python, import `roc_comparison` with an underscore. Existing code that
+imports `compare_auc_delong_xu` continues to work.
 
 ## Usage
 
