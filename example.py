@@ -1,9 +1,8 @@
-import sklearn.datasets
-import sklearn.model_selection
-import sklearn.linear_model    
 import numpy
-import compare_auc_delong_xu
 import scipy.stats
+import sklearn.metrics
+
+from roc_comparison import delong_roc_variance
 
 x_distr = scipy.stats.norm(0.5, 1)
 y_distr = scipy.stats.norm(-0.5, 1)
@@ -19,8 +18,7 @@ for trial in range(n_trials):
         x_distr.rvs(sample_size_x),
         y_distr.rvs(sample_size_y)])
     aucs[trial] = sklearn.metrics.roc_auc_score(labels, scores)
-    auc_delong, variances[trial] = compare_auc_delong_xu.delong_roc_variance(
-        labels, scores)
+    auc_delong, variances[trial] = delong_roc_variance(labels, scores)
 
-print(f"Experimental variance {variances.mean():.4f}, "
-      f"computed vairance {aucs.var():.4f}, {n_trials} trials")
+print(f"Experimental variance {aucs.var():.4f}, "
+      f"mean DeLong variance {variances.mean():.4f}, {n_trials} trials")

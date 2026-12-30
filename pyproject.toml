@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roc-comparison"
+version = "1.0"
+description = "Compare correlated ROC AUCs and estimate ROC AUC variance using DeLong's method."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Nikita Kazeev"}]
+keywords = ["roc", "auc", "delong", "statistics"]
+classifiers = [
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = ["numpy", "scipy"]
+
+[project.optional-dependencies]
+test = ["scikit-learn"]
+
+[project.urls]
+Source = "https://github.com/yandexdataschool/roc_comparison"
+Issues = "https://github.com/yandexdataschool/roc_comparison/issues"
+
+[tool.setuptools]
+packages = ["roc_comparison"]
+py-modules = ["compare_auc_delong_xu"]
